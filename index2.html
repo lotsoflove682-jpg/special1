@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Happy Birthday, My Special Person 💖</title>
+<style>
+:root {
+  --accent: #ff4d88;
+  --accent2: #ffd1e6;
+  --glow: rgba(255, 120, 170, 0.9);
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: #fff;
+  overflow: hidden;
+}
+/* Background slideshow */
+.bg-slide { position: fixed; inset:0; width:100%; height:100%; object-fit: cover; opacity:0; transition: opacity 2s ease; z-index:-3; }
+.bg-slide.active { opacity:1; }
+#overlay { position: fixed; inset: 0; background: linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.55)); z-index: -2; }
+/* Banner */
+.banner {
+  position: fixed; top: 14px; left: -100%; white-space: nowrap; z-index: 20;
+  font-weight: 800; font-size: clamp(18px, 2.6vw, 28px);
+  background: linear-gradient(90deg, #ffe6f3, #ffffff, #ff79b0, #ffd1e6);
+  background-size: 300% 300%;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 10px rgba(255,255,255,.6);
+  animation: moveBanner 16s linear infinite, glitter 3s linear infinite;
+}
+@keyframes moveBanner { 0%{left:-100%;} 100%{left:100%;} }
+@keyframes glitter { 0%{background-position:0% 50%;} 50%{background-position:100% 50%;} 100%{background-position:0% 50%;} }
+/* Header + typewriter */
+header { position: relative; z-index: 3; padding-top: 58px; text-align: center; }
+h1 { margin: 8px 12px 0; font-size: clamp(28px, 4.6vw, 56px); text-shadow: 0 0 24px var(--glow); }
+.typewriter { display:inline-block; border-right: 3px solid #fff; padding-right: 6px; white-space: nowrap; overflow: hidden; font-size: clamp(16px, 2.4vw, 22px); opacity:.95; }
+.typewriter-glow { animation: glowPulse 2s ease-in-out infinite; }
+@keyframes glowPulse { 0%,100% { text-shadow: 0 0 4px #ff8ca0, 0 0 10px #ffb6c1; } 50% { text-shadow: 0 0 12px #ff8ca0, 0 0 24px #ffb6c1; } }
+/* Music button */
+#music-control { position: fixed; top: 12px; right: 12px; z-index: 30; border: 0; padding: 10px 14px; border-radius: 999px; background: rgba(255,255,255,.18); color:#fff; font-size: 18px; cursor: pointer; backdrop-filter: blur(6px); }
+#music-control:hover { background: rgba(255,255,255,.28); }
+/* Slideshow */
+.slideshow { position: relative; width: min(92vw, 960px); height: min(55vh, 540px); margin: 18px auto 10px; border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 2px rgba(255,255,255,.18), 0 0 40px var(--glow); }
+.slides { position: absolute; inset:0; width:100%; height:100%; object-fit: cover; opacity:0; transform: scale(1.02); transition: opacity 1.2s ease, transform 4s ease; filter: saturate(1.05) contrast(1.05); }
+.slides.active { opacity:1; transform: scale(1); }
+/* Chips */
+.chips { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; padding: 8px 16px 0; z-index:3; position:relative; }
+.chip { background: rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.2); padding:10px 14px; border-radius: 999px; cursor:pointer; transition: transform .2s ease, background .2s ease, box-shadow .2s ease; box-shadow: 0 0 0 rgba(0,0,0,0); }
+.chip:hover { transform: translateY(-2px); background: rgba(255,255,255,.14); box-shadow: 0 6px 22px rgba(255,120,170,.35); }
+/* Gift */
+#gift { position: fixed; bottom: 16px; right: 16px; z-index: 25; font-size: 44px; cursor:pointer; animation: bounce 1.6s ease-in-out infinite; text-shadow: 0 0 18px rgba(255,255,255,.6); }
+@keyframes bounce { 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-14px);} }
+/* Hearts, Balloons, Stars */
+.heart { position: fixed; top:-10px; font-size: 18px; color:#ff6fa5; animation: fall linear forwards; pointer-events:auto; z-index: 4; }
+@keyframes fall { to { transform: translateY(110vh) rotate(360deg); opacity:.1;} }
+.balloon { position: fixed; bottom: -60px; font-size: 28px; animation: rise linear forwards; filter: drop-shadow(0 8px 12px rgba(0,0,0,.25)); z-index: 2; }
+@keyframes rise { to { transform: translateY(-110vh); opacity:.2;} }
+.star { position: fixed; border-radius:50%; opacity:.85; z-index:1; animation: twinkle 1.8s ease-in-out infinite alternate; }
+@keyframes twinkle { 0%{ transform: scale(.6); opacity:.3;} 100%{ transform: scale(1.2); opacity:1;} }
+/* Popup */
+#popup { position: fixed; inset: 0; display:none; place-items:center; z-index: 40; }
+#popup .card { background: rgba(0,0,0,.86); border:1px solid rgba(255,255,255,.18); padding: 22px 20px; border-radius: 16px; box-shadow: 0 0 34px var(--glow); max-width: 640px; margin: 20px; font-size: clamp(16px,2.2vw,22px); position: relative; }
+#popup .card::after { content:'✨'; position:absolute; top:0; right:0; font-size:1.2em; animation: sparkle 1.8s ease-in-out infinite alternate; }
+@keyframes sparkle { 0%{ transform: scale(0.6); opacity:0.3;} 100%{ transform: scale(1.2); opacity:1;} }
+#fw { position: fixed; inset:0; z-index: 0; pointer-events:none; }
+footer { position: fixed; left: 12px; bottom: 10px; font-size: 12px; color:#e9e9e9; opacity:.85; z-index:5; }
+footer a{ color:#ffd1e6; }
+</style>
+</head>
+<body>
+
+<!-- Background Slideshow -->
+<img class="bg-slide active" src="bg1.jpg" />
+<img class="bg-slide" src="bg2.jpg" />
+<img class="bg-slide" src="bg3.jpg" />
+<div id="overlay"></div>
+<canvas id="fw"></canvas>
+
+<div class="banner">🎉 Happy Birthday Mrdhal Pilla 💖 [Ramya] 🎂</div>
+
+<header>
+<h1>Happy Birthday, My Special Person</h1>
+<div class="typewriter" id="typewriter"></div>
+<div id="all-messages" style="margin-top:12px; font-size:18px; opacity:0; transition:opacity 1s;"></div>
+</header>
+
+<div class="slideshow" id="slideshow">
+<img class="slides active" src="img1.jpg" />
+<img class="slides" src="img2.jpg" />
+<img class="slides" src="img3.jpg" />
+<img class="slides" src="img4.jpg" />
+<img class="slides" src="img5.jpg" />
+</div>
+
+<div class="chips">
+<div class="chip" data-msg="You’re the O₂ to my H₂ — together we make H₂O 💧❤️">O₂ for my H₂</div>
+<div class="chip" data-msg="Are you made of Copper & Tellurium? Because you’re Cu–Te 😘">Cu + Te = Cute</div>
+<div class="chip" data-msg="Our bond energy is infinite — unbreakable covalent love 💞">Unbreakable Bond</div>
+<div class="chip" data-msg="C₆H₁₂O₆? You’re the sweetest glucose powering my heart 🍬">Sweetest C₆H₁₂O₆</div>
+<div class="chip" data-msg="Like Na⁺ & Cl⁻, we’re perfectly balanced 🧂💑">Na⁺ + Cl⁻ = Us</div>
+<div class="chip" data-msg="You catalyze every smile reaction I have ⚗️😊">My Catalyst</div>
+</div>
+
+<audio id="bg-music" autoplay loop>
+<source src="birthday.mp3" type="audio/mpeg" />
+</audio>
+<button id="music-control" title="Play/Pause">🔊</button>
+
+<div id="gift" title="Open your surprise">🎁</div>
+
+<div id="popup"><div class="card">You are my everything — today and always. 💖<br>Even if I’m not in front of you to celebrate, this is my way of celebrating you! 🎂✨</div></div>
+
+<footer>
+Music: <a href="https://www.bensound.com/royalty-free-music/track/angels-by-my-side-touching-folk" target="_blank">"Angels By My Side"</a>
+</footer>
+
+<script>
+// ===== Typewriter + readable messages =====
+const typeLines=[
+  "I may not be in front of you to celebrate today 💌",
+  "But I’m sending all my love this way 💖",
+  "May your day glow with joy, love, and all your favorite things ✨",
+  "Here’s to your smile lighting up my world, always 💫"
+];
+const tw=document.getElementById('typewriter');
+const allMsgDiv=document.getElementById('all-messages');
+let line=0,pos=0,deleting=false;
+function typeLoop(){
+  const current=typeLines[line];
+  tw.innerHTML=`<span class="typewriter-glow">${current.slice(0,pos)}</span>`;
+  if(!deleting){
+    if(pos<current.length) pos++;
+    else{ deleting=true; setTimeout(typeLoop,1200); return; }
+  } else {
+    if(pos>0) pos--;
+    else{
+      deleting=false; line++;
+      if(line >= typeLines.length){
+        tw.style.display="none";
+        allMsgDiv.innerHTML = typeLines.map(m=>`<div>${m}</div>`).join('');
+        allMsgDiv.style.opacity = 1;
+        return;
+      }
+    }
+  }
+  setTimeout(typeLoop, deleting?28:42);
+}
+typeLoop();
+
+// ===== Slideshow =====
+const slides=Array.from(document.querySelectorAll('.slides'));
+let sIndex=0;
+function nextSlide(){ slides[sIndex].classList.remove('active'); sIndex=(sIndex+1)%slides.length; slides[sIndex].classList.add('active'); }
+setInterval(nextSlide,3200);
+
+// ===== Background Slideshow =====
+const bgSlides=Array.from(document.querySelectorAll('.bg-slide'));
+let bgIndex=0;
+setInterval(()=>{ bgSlides[bgIndex].classList.remove('active'); bgIndex=(bgIndex+1)%bgSlides.length; bgSlides[bgIndex].classList.add('active'); },4500);
+
+// ===== Music Control =====
+const music=document.getElementById('bg-music');
+const musicBtn=document.getElementById('music-control');
+let playing=true;
+musicBtn.addEventListener('click', ()=>{
+  if(playing){ music.pause(); musicBtn.textContent='🔇'; }
+  else { music.play().catch(()=>{}); musicBtn.textContent='🔊'; }
+  playing=!playing;
+});
+music.addEventListener('pause', ()=>{ musicBtn.textContent='🔇'; playing=false; });
+music.addEventListener('play', ()=>{ musicBtn.textContent='🔊'; playing=true; });
+
+// ===== Clickable Chips =====
+document.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click', ()=> alert(ch.dataset.msg)));
+
+// ===== Hearts =====
+function makeHeart(){
+  const h=document.createElement('div');
+  h.className='heart';
+  h.textContent=Math.random()<.5?'💖':'❤️';
+  h.style.left=Math.random()*100+'vw';
+  const dur=4+Math.random()*4;
+  h.style.animationDuration=dur+'s';
+  h.style.fontSize=(16+Math.random()*18)+'px';
+  h.addEventListener('click', ()=> alert('💌 You make every heartbeat happier.'));
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(), dur*1000);
+}
+setInterval(makeHeart,420);
+
+// ===== Balloons =====
+const balloons=['🎈','🎉','🎊'];
+function makeBalloon(){
+  const b=document.createElement('div'); b.className='balloon';
+  b.textContent=balloons[Math.floor(Math.random()*balloons.length)];
+  b.style.left=Math.random()*100+'vw';
+  const dur=8+Math.random()*6; b.style.animationDuration=dur+'s';
+  b.style.fontSize=(22+Math.random()*16)+'px';
+  document.body.appendChild(b);
+  setTimeout(()=>b.remove(), dur*1000);
+}
+setInterval(makeBalloon,1100);
+
+// ===== Stars =====
+const starColors=['#ffe1f1','#ffd6ff','#e0e9ff','#d7fff5','#fff0d7'];
+function makeStar(){
+  const s=document.createElement('div'); s.className='star';
+  const size=2+Math.random()*3; s.style.width=size+'px'; s.style.height=size+'px';
+  s.style.left=Math.random()*100+'vw'; s.style.top=Math.random()*100+'vh';
+  s.style.background=starColors[Math.floor(Math.random()*starColors.length)];
+  s.style.animationDuration=(1.2+Math.random()*2.2)+'s';
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),3500);
+}
+setInterval(makeStar,160);
+
+// ===== Gift Popup =====
+const gift=document.getElementById('gift');
+function burstAt(x,y){
+  const emojis=['💖','💞','💗','🌹','✨'];
+  for(let i=0;i<18;i++){
+    const e=document.createElement('div');
+    e.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    e.style.position='fixed'; e.style.left=x+'px'; e.style.top=y+'px'; e.style.zIndex=35;
+    e.style.pointerEvents='none';
+    e.style.fontSize=(16+Math.random()*18)+'px';
+    document.body.appendChild(e);
+    const ang=Math.random()*Math.PI*2; const dist=40+Math.random()*120; const tx=x+Math.cos(ang)*dist; const ty=y+Math.sin(ang)*dist;
+    e.animate([{transform:'translate(0,0) scale(1)', opacity:1},{transform:`translate(${tx-x}px,${ty-y}px) scale(0.6)`, opacity:0}],{ duration:900+Math.random()*600, easing:'cubic-bezier(.2,.8,.2,1)' });
+    setTimeout(()=>e.remove(),1600);
+  }
+}
+gift.addEventListener('click', (ev)=>{
+  const r=gift.getBoundingClientRect(); const x=r.left+r.width/2; const y=r.top+r.height/2;
+  burstAt(x,y);
+  const pop=document.getElementById('popup'); pop.style.display='grid';
+  setTimeout(()=>pop.style.display='none',3800);
+});
+
+// ===== Fireworks =====
+const canvas=document.getElementById('fw'); const ctx=canvas.getContext('2d');
+let W,H; function resize(){ W=canvas.width=innerWidth; H=canvas.height=innerHeight; } resize(); addEventListener('resize',resize);
+const fwColors=['#ff9ac2','#ffd166','#7ee0ff','#b5ffda','#f8c1ff']; const sparks=[];
+function spawnFirework(){
+  const x=Math.random()*W*0.9+W*0.05; const y=Math.random()*H*0.35+H*0.1; const hue=fwColors[Math.floor(Math.random()*fwColors.length)];
+  const count=60+Math.floor(Math.random()*40);
+  for(let i=0;i<count;i++){
+    const ang=(Math.PI*2)*(i/count)+Math.random()*0.2; const speed=1.6+Math.random()*2.8;
+    sparks.push({x,y,vx:Math.cos(ang)*speed,vy:Math.sin(ang)*speed,life:60+Math.random()*30,color:hue});
+  }
+}
+setInterval(spawnFirework,900);
+function loop(){
+  ctx.clearRect(0,0,W,H); ctx.globalCompositeOperation='lighter';
+  for(let i=sparks.length-1;i>=0;i--){
+    const p=sparks[i]; p.x+=p.vx; p.y+=p.vy; p.vy+=0.015; p.life-=1;
+    if(p.life<=0){ sparks.splice(i,1); continue; }
+    const alpha=Math.max(0,p.life/80); ctx.fillStyle=p.color; ctx.globalAlpha=alpha;
+    ctx.beginPath(); ctx.arc(p.x,p.y,1.6,0,Math.PI*2); ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  requestAnimationFrame(loop);
+}
+loop();
+
+// ===== Floating Cursor Messages =====
+const cursorMsgs = [
+  "💖 Happy Birthday! 💖",
+  "✨ Sending you love ✨",
+  "🎂 Celebrate your amazing self! 🎂",
+  "💫 You make my world brighter 💫"
+];
+document.addEventListener('mousemove', e => {
+  const msg = document.createElement('div');
+  msg.textContent = cursorMsgs[Math.floor(Math.random()*cursorMsgs.length)];
+  msg.style.position = 'fixed';
+  msg.style.left = e.clientX + 'px';
+  msg.style.top = e.clientY + 'px';
+  msg.style.pointerEvents = 'none';
+  msg.style.fontSize = (14 + Math.random()*10) + 'px';
+  msg.style.color = '#ffb6c1';
+  msg.style.fontWeight = '600';
+  msg.style.textShadow = '0 0 6px #ff6fa5, 0 0 12px #ffb6c1';
+  msg.style.opacity = 0.9;
+  msg.style.zIndex = 50;
+  document.body.appendChild(msg);
+  const dx = (Math.random() - 0.5) * 40;
+  const dy = -40 - Math.random() * 20;
+  msg.animate([
+    { transform: 'translate(0,0)', opacity: 0.9 },
+    { transform: `translate(${dx}px, ${dy}px)`, opacity: 0 }
+  ], { duration: 1200 + Math.random()*600, easing: 'ease-out' });
+  setTimeout(()=>msg.remove(), 1800);
+});
+</script>
+
+</body>
+</html>
